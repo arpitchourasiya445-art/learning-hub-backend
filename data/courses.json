@@ -1,0 +1,552 @@
+[
+  {
+    "id": "sql-fundamentals",
+    "title": "SQL Fundamentals",
+    "icon": "🗄️",
+    "color": "#6C5CE7",
+    "level": "Beginner",
+    "duration": "4 hours",
+    "description": "Master the basics of SQL — querying, filtering, joins, and aggregations.",
+    "lessons": [
+      {
+        "id": "sql-1",
+        "title": "Introduction to SQL",
+        "editorId": "sql-intro",
+        "editorLang": "sql",
+        "editorCode": "SELECT * FROM employees;",
+        "editorHint": "Try modifying the query — e.g. SELECT first_name, department, salary FROM employees;",
+        "content": {
+          "title": "What is SQL?",
+          "intro": "<strong>SQL (Structured Query Language)</strong> is the standard language for managing and manipulating relational databases. It is one of the most critical skills for any data engineer.",
+          "sections": [
+            {
+              "heading": "Why Learn SQL?",
+              "list": [
+                "📊 Query and analyze data from databases",
+                "🔗 Join data from multiple tables",
+                "📈 Aggregate and summarize large datasets",
+                "🏗️ Create and modify database structures"
+              ]
+            },
+            {
+              "heading": "Your First Query",
+              "text": "The most basic SQL statement is the <code>SELECT</code> statement, which retrieves data from a table:",
+              "code": {
+                "lang": "SQL",
+                "content": "SELECT * FROM employees;"
+              }
+            },
+            {
+              "text": "This query returns <strong>all columns</strong> and <strong>all rows</strong> from the <code>employees</code> table."
+            },
+            {
+              "heading": "Selecting Specific Columns",
+              "text": "You can select only the columns you need:",
+              "code": {
+                "lang": "SQL",
+                "content": "SELECT first_name, last_name, salary\nFROM employees\nWHERE department = 'Engineering';"
+              }
+            },
+            {
+              "tip": "Always select only the columns you need. Using <code>SELECT *</code> in production can lead to performance issues with large tables."
+            }
+          ]
+        }
+      },
+      {
+        "id": "sql-2",
+        "title": "Filtering with WHERE",
+        "editorId": "sql-where",
+        "editorLang": "sql",
+        "editorCode": "-- Try different WHERE conditions\nSELECT first_name, last_name, salary, department\nFROM employees\nWHERE salary > 90000;",
+        "editorHint": "Try: WHERE department = 'Data Engineering' or WHERE city IN ('New York', 'Seattle')",
+        "content": {
+          "title": "Filtering Data with WHERE",
+          "intro": "The <code>WHERE</code> clause filters rows based on conditions.",
+          "sections": [
+            {
+              "heading": "Comparison Operators",
+              "table": {
+                "headers": [
+                  "Operator",
+                  "Description",
+                  "Example"
+                ],
+                "rows": [
+                  [
+                    "<code>=</code>",
+                    "Equal to",
+                    "<code>salary = 50000</code>"
+                  ],
+                  [
+                    "<code>!=</code> or <code>&lt;&gt;</code>",
+                    "Not equal to",
+                    "<code>status != 'inactive'</code>"
+                  ],
+                  [
+                    "<code>&gt;</code>",
+                    "Greater than",
+                    "<code>age > 25</code>"
+                  ],
+                  [
+                    "<code>&lt;</code>",
+                    "Less than",
+                    "<code>price < 100</code>"
+                  ],
+                  [
+                    "<code>BETWEEN</code>",
+                    "Range",
+                    "<code>salary BETWEEN 40000 AND 80000</code>"
+                  ],
+                  [
+                    "<code>IN</code>",
+                    "Match list",
+                    "<code>city IN ('NYC', 'LA')</code>"
+                  ],
+                  [
+                    "<code>LIKE</code>",
+                    "Pattern match",
+                    "<code>name LIKE 'J%'</code>"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "Examples",
+              "code": {
+                "lang": "SQL",
+                "content": "-- Find high-salary employees\nSELECT first_name, salary\nFROM employees\nWHERE salary > 75000;\n\n-- Find employees in specific departments\nSELECT *\nFROM employees\nWHERE department IN ('Data Engineering', 'Analytics');\n\n-- Pattern matching with LIKE\nSELECT *\nFROM employees\nWHERE email LIKE '%@company.com';"
+              }
+            },
+            {
+              "tip": "Use <code>IS NULL</code> and <code>IS NOT NULL</code> to filter for missing values — don't use <code>= NULL</code>."
+            }
+          ]
+        }
+      },
+      {
+        "id": "sql-3",
+        "title": "JOINs & Relationships",
+        "editorId": "sql-joins",
+        "editorLang": "sql",
+        "editorCode": "-- Join employees with departments\nSELECT \n  e.first_name,\n  e.last_name,\n  e.department,\n  d.manager,\n  d.budget\nFROM employees e\nINNER JOIN departments d\n  ON e.department = d.dept_name;",
+        "editorHint": "Try changing INNER JOIN to LEFT JOIN, or add WHERE d.budget > 400000",
+        "content": {
+          "title": "Joining Tables",
+          "intro": "JOINs combine rows from two or more tables based on related columns.",
+          "sections": [
+            {
+              "heading": "Types of JOINs",
+              "joinCards": [
+                {
+                  "title": "INNER JOIN",
+                  "desc": "Returns rows that have matching values in <strong>both</strong> tables",
+                  "code": "SELECT e.name, d.dept_name\nFROM employees e\nINNER JOIN departments d\n  ON e.dept_id = d.id;"
+                },
+                {
+                  "title": "LEFT JOIN",
+                  "desc": "Returns <strong>all</strong> rows from the left table, and matched rows from the right",
+                  "code": "SELECT e.name, d.dept_name\nFROM employees e\nLEFT JOIN departments d\n  ON e.dept_id = d.id;"
+                }
+              ]
+            },
+            {
+              "tip": "Always use table aliases (like <code>e</code> and <code>d</code>) when joining tables — it keeps your queries readable."
+            }
+          ]
+        }
+      },
+      {
+        "id": "sql-4",
+        "title": "Aggregations & GROUP BY",
+        "editorId": "sql-agg",
+        "editorLang": "sql",
+        "editorCode": "-- Department statistics\nSELECT \n  department,\n  COUNT(*) AS employee_count,\n  ROUND(AVG(salary), 2) AS avg_salary,\n  MAX(salary) AS max_salary,\n  MIN(salary) AS min_salary\nFROM employees\nGROUP BY department\nORDER BY avg_salary DESC;",
+        "editorHint": "Try: GROUP BY city, or add HAVING COUNT(*) > 2, or query the orders table!",
+        "content": {
+          "title": "Aggregating Data",
+          "intro": "Aggregate functions compute a single result from a set of values.",
+          "sections": [
+            {
+              "heading": "Common Aggregate Functions",
+              "table": {
+                "headers": [
+                  "Function",
+                  "Description"
+                ],
+                "rows": [
+                  [
+                    "<code>COUNT()</code>",
+                    "Number of rows"
+                  ],
+                  [
+                    "<code>SUM()</code>",
+                    "Total of numeric column"
+                  ],
+                  [
+                    "<code>AVG()</code>",
+                    "Average value"
+                  ],
+                  [
+                    "<code>MIN()</code>",
+                    "Minimum value"
+                  ],
+                  [
+                    "<code>MAX()</code>",
+                    "Maximum value"
+                  ]
+                ]
+              }
+            },
+            {
+              "heading": "GROUP BY Example",
+              "code": {
+                "lang": "SQL",
+                "content": "SELECT department,\n       COUNT(*) AS employee_count,\n       AVG(salary) AS avg_salary,\n       MAX(salary) AS max_salary\nFROM employees\nGROUP BY department\nHAVING AVG(salary) > 60000\nORDER BY avg_salary DESC;"
+              }
+            },
+            {
+              "tip": "Use <code>HAVING</code> to filter groups (after aggregation). Use <code>WHERE</code> to filter rows (before aggregation)."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "python-for-de",
+    "title": "Python for Data Engineering",
+    "icon": "🐍",
+    "color": "#00B894",
+    "level": "Beginner",
+    "duration": "6 hours",
+    "description": "Learn Python essentials for building data pipelines and processing data at scale.",
+    "lessons": [
+      {
+        "id": "py-1",
+        "title": "Python Basics for Data",
+        "editorId": "py-basics",
+        "editorLang": "python",
+        "editorCode": "# Python Data Structures\ndata_sources = ['postgres', 'mysql', 'mongodb']\nprint(data_sources)\nprint(len(data_sources))\n\n# Dictionary\nconfig = {'host': 'localhost', 'port': 5432, 'database': 'analytics'}\nprint(config)\n\n# List comprehension\nnumbers = [1, 2, 3, 4, 5]\nsquared = [n ** 2 for n in numbers]\nprint(squared)",
+        "editorHint": "Try adding more items to the list or dictionary, or create your own list comprehension!",
+        "content": {
+          "title": "Python for Data Engineering",
+          "intro": "Python is the most popular language in the data engineering ecosystem, powering tools like Apache Airflow, PySpark, and Pandas.",
+          "sections": [
+            {
+              "heading": "Essential Data Structures",
+              "code": {
+                "lang": "Python",
+                "content": "# Lists - ordered, mutable collections\ndata_sources = ['postgres', 'mysql', 'mongodb']\n\n# Dictionaries - key-value pairs\nconfig = {\n    'host': 'localhost',\n    'port': 5432,\n    'database': 'analytics'\n}\n\n# List comprehensions - powerful one-liners\nnumbers = [1, 2, 3, 4, 5]\nsquared = [n ** 2 for n in numbers]\n# Result: [1, 4, 9, 16, 25]"
+              }
+            },
+            {
+              "heading": "Working with Files",
+              "code": {
+                "lang": "Python",
+                "content": "import csv\nimport json\n\n# Reading a CSV file\nwith open('data.csv', 'r') as file:\n    reader = csv.DictReader(file)\n    for row in reader:\n        print(row['name'], row['salary'])\n\n# Reading JSON\nwith open('config.json', 'r') as file:\n    config = json.load(file)"
+              }
+            },
+            {
+              "tip": "Always use context managers (<code>with</code> statement) when working with files to ensure proper cleanup."
+            }
+          ]
+        }
+      },
+      {
+        "id": "py-2",
+        "title": "Pandas Essentials",
+        "editorId": "py-pandas",
+        "editorLang": "python",
+        "editorCode": "# Simulated Pandas-style operations\nnames = ['Alice', 'Bob', 'Charlie', 'Diana', 'Eve']\ndepartments = ['DE', 'DS', 'DE', 'Analytics', 'DS']\nsalaries = [90000, 85000, 95000, 78000, 88000]\n\nprint('Team Members:')\nprint(names)\nprint('Departments:')\nprint(departments)\nprint('Salaries:')\nprint(salaries)\n\n# Calculate average\ntotal = 90000 + 85000 + 95000 + 78000 + 88000\navg = total / 5\nprint(avg)",
+        "editorHint": "Modify the data and calculations to see different results!",
+        "content": {
+          "title": "Pandas for Data Processing",
+          "intro": "Pandas is the go-to library for data manipulation and analysis in Python.",
+          "sections": [
+            {
+              "heading": "Creating DataFrames",
+              "code": {
+                "lang": "Python",
+                "content": "import pandas as pd\n\n# From a CSV file\ndf = pd.read_csv('employees.csv')\n\n# From a dictionary\ndf = pd.DataFrame({\n    'name': ['Alice', 'Bob', 'Charlie'],\n    'department': ['DE', 'DS', 'DE'],\n    'salary': [90000, 85000, 95000]\n})\n\n# Quick overview\nprint(df.head())\nprint(df.describe())\nprint(df.info())"
+              }
+            },
+            {
+              "heading": "Data Transformations",
+              "code": {
+                "lang": "Python",
+                "content": "# Filtering\nde_team = df[df['department'] == 'DE']\n\n# Grouping & aggregation\ndept_stats = df.groupby('department').agg(\n    avg_salary=('salary', 'mean'),\n    headcount=('name', 'count')\n).reset_index()\n\n# Adding new columns\ndf['bonus'] = df['salary'] * 0.1"
+              }
+            },
+            {
+              "tip": "Use <code>.copy()</code> when creating a subset to avoid the SettingWithCopyWarning."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "etl-pipelines",
+    "title": "ETL Pipeline Design",
+    "icon": "⚙️",
+    "color": "#E17055",
+    "level": "Intermediate",
+    "duration": "5 hours",
+    "description": "Design and build robust Extract, Transform, Load pipelines for data processing.",
+    "lessons": [
+      {
+        "id": "etl-1",
+        "title": "ETL vs ELT",
+        "editorId": null,
+        "editorLang": null,
+        "editorCode": null,
+        "editorHint": null,
+        "content": {
+          "title": "ETL vs ELT: Understanding the Difference",
+          "intro": "Both ETL and ELT are data integration patterns, but they differ in <strong>where</strong> the transformation happens.",
+          "sections": [
+            {
+              "heading": "ETL (Extract, Transform, Load)",
+              "pipeline": [
+                {
+                  "label": "📥 Extract",
+                  "color": "#6C5CE7"
+                },
+                {
+                  "label": "🔄 Transform",
+                  "color": "#E17055"
+                },
+                {
+                  "label": "📤 Load",
+                  "color": "#00B894"
+                }
+              ],
+              "text": "Data is transformed <strong>before</strong> loading into the destination. Best for structured data with well-defined schemas."
+            },
+            {
+              "heading": "ELT (Extract, Load, Transform)",
+              "pipeline": [
+                {
+                  "label": "📥 Extract",
+                  "color": "#6C5CE7"
+                },
+                {
+                  "label": "📤 Load",
+                  "color": "#00B894"
+                },
+                {
+                  "label": "🔄 Transform",
+                  "color": "#E17055"
+                }
+              ],
+              "text": "Raw data is loaded first, then transformed in the data warehouse. Best for cloud-based, scalable architectures."
+            },
+            {
+              "heading": "When to Use Each?",
+              "table": {
+                "headers": [
+                  "Factor",
+                  "ETL",
+                  "ELT"
+                ],
+                "rows": [
+                  [
+                    "Data Volume",
+                    "Small to medium",
+                    "Large to massive"
+                  ],
+                  [
+                    "Infrastructure",
+                    "On-premise",
+                    "Cloud-based"
+                  ],
+                  [
+                    "Flexibility",
+                    "Schema-on-write",
+                    "Schema-on-read"
+                  ],
+                  [
+                    "Tools",
+                    "Informatica, Talend",
+                    "dbt, Snowflake, BigQuery"
+                  ]
+                ]
+              }
+            },
+            {
+              "tip": "Modern data stacks heavily favor ELT because cloud data warehouses can handle transformations at scale."
+            }
+          ]
+        }
+      },
+      {
+        "id": "etl-2",
+        "title": "Building a Pipeline with Python",
+        "editorId": "etl-query",
+        "editorLang": "sql",
+        "editorCode": "-- Simulate an ETL transformation\n-- Extract: Get all orders\n-- Transform: Aggregate by region\n-- Result: Summary ready to load\n\nSELECT \n  region,\n  status,\n  COUNT(*) AS order_count,\n  ROUND(SUM(total_amount), 2) AS total_revenue,\n  ROUND(AVG(total_amount), 2) AS avg_order_value\nFROM orders\nGROUP BY region, status\nORDER BY region, total_revenue DESC;",
+        "editorHint": "This simulates the Transform step — try different aggregations!",
+        "content": {
+          "title": "Building an ETL Pipeline",
+          "intro": "Let's build a simple but production-ready ETL pipeline in Python.",
+          "sections": [
+            {
+              "heading": "Pipeline Architecture",
+              "code": {
+                "lang": "Python",
+                "content": "import pandas as pd\nimport logging\nfrom datetime import datetime\n\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\n\nclass ETLPipeline:\n    def __init__(self, source, destination):\n        self.source = source\n        self.destination = destination\n        self.data = None\n\n    def extract(self):\n        \"\"\"Extract data from source\"\"\"\n        logger.info(f\"Extracting from {self.source}\")\n        self.data = pd.read_csv(self.source)\n        logger.info(f\"Extracted {len(self.data)} rows\")\n        return self\n\n    def transform(self):\n        \"\"\"Apply transformations\"\"\"\n        logger.info(\"Applying transformations...\")\n        self.data = self.data.drop_duplicates()\n        self.data = self.data.fillna('Unknown')\n        self.data['processed_at'] = datetime.now()\n        logger.info(f\"Transformed: {len(self.data)} rows\")\n        return self\n\n    def load(self):\n        \"\"\"Load to destination\"\"\"\n        logger.info(f\"Loading to {self.destination}\")\n        self.data.to_csv(self.destination, index=False)\n        logger.info(\"Pipeline complete ✅\")\n        return self\n\n# Usage\npipeline = ETLPipeline('raw_data.csv', 'clean_data.csv')\npipeline.extract().transform().load()"
+              }
+            },
+            {
+              "tip": "Use method chaining (returning <code>self</code>) to create fluent, readable pipeline code."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-warehousing",
+    "title": "Data Warehousing",
+    "icon": "🏢",
+    "color": "#0984E3",
+    "level": "Intermediate",
+    "duration": "5 hours",
+    "description": "Learn data warehouse design, dimensional modeling, and modern cloud warehousing.",
+    "lessons": [
+      {
+        "id": "dw-1",
+        "title": "Dimensional Modeling",
+        "editorId": "dw-query",
+        "editorLang": "sql",
+        "editorCode": "-- Fact table style query\n-- Orders as fact table, grouped by dimensions\nSELECT \n  region AS region_dim,\n  category AS product_dim,\n  COUNT(*) AS num_transactions,\n  SUM(quantity) AS total_units,\n  ROUND(SUM(total_amount), 2) AS total_revenue\nFROM orders\nGROUP BY region, category\nORDER BY total_revenue DESC;",
+        "editorHint": "Try creating your own dimension-style queries!",
+        "content": {
+          "title": "Dimensional Modeling",
+          "intro": "Dimensional modeling is a design technique for data warehouses, optimized for <strong>analytical queries</strong>.",
+          "sections": [
+            {
+              "heading": "Star Schema",
+              "text": "A star schema has a central <strong>fact table</strong> surrounded by <strong>dimension tables</strong>.",
+              "schema": [
+                "📅 Date Dim",
+                "👤 Customer Dim",
+                "📊 Sales Fact",
+                "📦 Product Dim",
+                "🏪 Store Dim"
+              ]
+            },
+            {
+              "heading": "Fact Table Example",
+              "code": {
+                "lang": "SQL",
+                "content": "CREATE TABLE fact_sales (\n    sale_id       INT PRIMARY KEY,\n    date_key      INT REFERENCES dim_date(date_key),\n    customer_key  INT REFERENCES dim_customer(customer_key),\n    product_key   INT REFERENCES dim_product(product_key),\n    store_key     INT REFERENCES dim_store(store_key),\n    quantity      INT,\n    unit_price    DECIMAL(10,2),\n    total_amount  DECIMAL(10,2),\n    discount      DECIMAL(5,2)\n);"
+              }
+            },
+            {
+              "tip": "Keep fact tables narrow (few columns, mostly keys and measures) and dimension tables wide (many descriptive attributes)."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "apache-spark",
+    "title": "Apache Spark Basics",
+    "icon": "⚡",
+    "color": "#FDCB6E",
+    "level": "Advanced",
+    "duration": "8 hours",
+    "description": "Process big data with Apache Spark — RDDs, DataFrames, and Spark SQL.",
+    "lessons": [
+      {
+        "id": "spark-1",
+        "title": "Introduction to Spark",
+        "editorId": "spark-query",
+        "editorLang": "sql",
+        "editorCode": "-- Spark SQL style analysis\n-- This is the same SQL you would run in Spark!\nSELECT \n  sensor_id,\n  location,\n  COUNT(*) AS readings,\n  ROUND(AVG(temperature), 1) AS avg_temp,\n  ROUND(MAX(temperature), 1) AS max_temp,\n  ROUND(AVG(pressure), 1) AS avg_pressure\nFROM sensors\nGROUP BY sensor_id, location\nORDER BY avg_temp DESC;",
+        "editorHint": "This is genuine Spark SQL syntax — practice on IoT sensor data!",
+        "content": {
+          "title": "Apache Spark Overview",
+          "intro": "Apache Spark is a <strong>unified analytics engine</strong> for large-scale data processing. It's up to 100x faster than Hadoop MapReduce.",
+          "sections": [
+            {
+              "heading": "Spark Architecture",
+              "architecture": {
+                "driver": {
+                  "label": "🖥️ Driver Program",
+                  "sub": "SparkContext"
+                },
+                "manager": {
+                  "label": "📋 Cluster Manager",
+                  "sub": "YARN / Mesos / K8s"
+                },
+                "workers": [
+                  {
+                    "label": "⚙️ Worker 1",
+                    "sub": "Executor"
+                  },
+                  {
+                    "label": "⚙️ Worker 2",
+                    "sub": "Executor"
+                  },
+                  {
+                    "label": "⚙️ Worker 3",
+                    "sub": "Executor"
+                  }
+                ]
+              }
+            },
+            {
+              "heading": "PySpark Example",
+              "code": {
+                "lang": "Python",
+                "content": "from pyspark.sql import SparkSession\n\n# Create Spark session\nspark = SparkSession.builder \\\n    .appName(\"DataEngPipeline\") \\\n    .getOrCreate()\n\n# Read data\ndf = spark.read.csv(\"sales_data.csv\", header=True, inferSchema=True)\n\n# Transformations\nresult = df.groupBy(\"region\") \\\n    .agg(\n        F.sum(\"revenue\").alias(\"total_revenue\"),\n        F.count(\"order_id\").alias(\"total_orders\")\n    ) \\\n    .orderBy(F.desc(\"total_revenue\"))\n\nresult.show()"
+              }
+            },
+            {
+              "tip": "Spark transformations are lazy — they only execute when an action (like <code>.show()</code> or <code>.collect()</code>) is called."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "airflow",
+    "title": "Apache Airflow",
+    "icon": "🌊",
+    "color": "#A29BFE",
+    "level": "Intermediate",
+    "duration": "6 hours",
+    "description": "Orchestrate data workflows with Apache Airflow — DAGs, operators, and scheduling.",
+    "lessons": [
+      {
+        "id": "af-1",
+        "title": "Airflow DAGs",
+        "editorId": "airflow-query",
+        "editorLang": "sql",
+        "editorCode": "-- SQL that an Airflow task would execute\n-- Task 1: Extract raw data summary\nSELECT \n  order_date,\n  COUNT(*) AS daily_orders,\n  ROUND(SUM(total_amount), 2) AS daily_revenue\nFROM orders\nGROUP BY order_date\nORDER BY order_date;",
+        "editorHint": "This is the kind of SQL an Airflow PythonOperator or SQLOperator would run!",
+        "content": {
+          "title": "Apache Airflow & DAGs",
+          "intro": "Airflow is a platform to programmatically <strong>author, schedule, and monitor</strong> workflows defined as DAGs (Directed Acyclic Graphs).",
+          "sections": [
+            {
+              "heading": "Your First DAG",
+              "code": {
+                "lang": "Python",
+                "content": "from airflow import DAG\nfrom airflow.operators.python import PythonOperator\nfrom datetime import datetime, timedelta\n\ndefault_args = {\n    'owner': 'data-team',\n    'retries': 2,\n    'retry_delay': timedelta(minutes=5),\n}\n\nwith DAG(\n    dag_id='daily_data_pipeline',\n    default_args=default_args,\n    schedule_interval='@daily',\n    start_date=datetime(2024, 1, 1),\n    catchup=False,\n) as dag:\n\n    def extract():\n        print(\"Extracting data from sources...\")\n\n    def transform():\n        print(\"Transforming data...\")\n\n    def load():\n        print(\"Loading data to warehouse...\")\n\n    t1 = PythonOperator(task_id='extract', python_callable=extract)\n    t2 = PythonOperator(task_id='transform', python_callable=transform)\n    t3 = PythonOperator(task_id='load', python_callable=load)\n\n    t1 >> t2 >> t3  # Define task dependencies"
+              }
+            },
+            {
+              "tip": "Use <code>catchup=False</code> during development to avoid Airflow running historical DAG runs."
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

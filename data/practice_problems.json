@@ -1,0 +1,360 @@
+[
+  {
+    "id": "sql-basic-select",
+    "title": "Basic SELECT Query",
+    "difficulty": "easy",
+    "description": "Write a SQL query to select all columns from the 'users' table.",
+    "test_cases": [
+      {
+        "input": "SELECT * FROM users;",
+        "expected_output": "All columns from users table"
+      }
+    ],
+    "hints": [
+      "Use SELECT * to select all columns",
+      "FROM specifies the table name"
+    ],
+    "points": 10
+  },
+  {
+    "id": "sql-where-clause",
+    "title": "WHERE Clause Filtering",
+    "difficulty": "easy",
+    "description": "Write a SQL query to select users where age is greater than 25.",
+    "test_cases": [
+      {
+        "input": "SELECT * FROM users WHERE age > 25;",
+        "expected_output": "Users with age > 25"
+      }
+    ],
+    "hints": [
+      "Use WHERE to filter rows",
+      "Use > operator for greater than comparison"
+    ],
+    "points": 15
+  },
+  {
+    "id": "sql-order-by",
+    "title": "ORDER BY Sorting",
+    "difficulty": "easy",
+    "description": "Write a SQL query to select all users ordered by name in ascending order.",
+    "test_cases": [
+      {
+        "input": "SELECT * FROM users ORDER BY name ASC;",
+        "expected_output": "Users sorted by name ascending"
+      }
+    ],
+    "hints": [
+      "Use ORDER BY to sort results",
+      "ASC is for ascending order (default)"
+    ],
+    "points": 15
+  },
+  {
+    "id": "sql-group-by",
+    "title": "GROUP BY Aggregation",
+    "difficulty": "easy",
+    "description": "Write a SQL query to count users by department.",
+    "test_cases": [
+      {
+        "input": "SELECT department, COUNT(*) FROM users GROUP BY department;",
+        "expected_output": "Count of users per department"
+      }
+    ],
+    "hints": [
+      "Use GROUP BY with aggregate functions",
+      "COUNT(*) counts all rows in each group"
+    ],
+    "points": 20
+  },
+  {
+    "id": "sql-joins-basic",
+    "title": "Basic INNER JOIN",
+    "difficulty": "easy",
+    "description": "Write a SQL query to join users and departments tables.",
+    "test_cases": [
+      {
+        "input": "SELECT u.name, d.name FROM users u INNER JOIN departments d ON u.department_id = d.id;",
+        "expected_output": "User names with their department names"
+      }
+    ],
+    "hints": [
+      "Use INNER JOIN to combine tables",
+      "ON specifies the join condition"
+    ],
+    "points": 25
+  },
+  {
+    "id": "sql-subqueries",
+    "title": "Subqueries",
+    "difficulty": "easy",
+    "description": "Write a SQL query to find users with salary above average.",
+    "test_cases": [
+      {
+        "input": "SELECT * FROM users WHERE salary > (SELECT AVG(salary) FROM users);",
+        "expected_output": "Users with above-average salary"
+      }
+    ],
+    "hints": [
+      "Subqueries go in parentheses",
+      "Use AVG() for average calculation"
+    ],
+    "points": 25
+  },
+  {
+    "id": "sql-window-functions",
+    "title": "Window Functions",
+    "difficulty": "medium",
+    "description": "Write a SQL query to rank users by salary within each department.",
+    "test_cases": [
+      {
+        "input": "SELECT name, department, salary, RANK() OVER (PARTITION BY department ORDER BY salary DESC) as rank FROM users;",
+        "expected_output": "Users ranked by salary within departments"
+      }
+    ],
+    "hints": [
+      "Use RANK() window function",
+      "PARTITION BY groups rows",
+      "ORDER BY within partition"
+    ],
+    "points": 30
+  },
+  {
+    "id": "sql-cte-recursive",
+    "title": "Recursive CTE",
+    "difficulty": "medium",
+    "description": "Write a SQL query to generate a sequence of numbers from 1 to 10 using recursive CTE.",
+    "test_cases": [
+      {
+        "input": "WITH RECURSIVE numbers AS (SELECT 1 as n UNION ALL SELECT n + 1 FROM numbers WHERE n < 10) SELECT * FROM numbers;",
+        "expected_output": "Numbers 1 through 10"
+      }
+    ],
+    "hints": [
+      "Use WITH RECURSIVE for recursive CTEs",
+      "Base case and recursive case separated by UNION ALL"
+    ],
+    "points": 35
+  },
+  {
+    "id": "sql-pivot-table",
+    "title": "Pivot Table Query",
+    "difficulty": "medium",
+    "description": "Write a SQL query to pivot sales data by month and product.",
+    "test_cases": [
+      {
+        "input": "SELECT product, SUM(CASE WHEN month = 'Jan' THEN sales ELSE 0 END) as Jan, SUM(CASE WHEN month = 'Feb' THEN sales ELSE 0 END) as Feb FROM sales GROUP BY product;",
+        "expected_output": "Pivoted sales data"
+      }
+    ],
+    "hints": [
+      "Use CASE statements in aggregate functions",
+      "GROUP BY the pivot dimension"
+    ],
+    "points": 35
+  },
+  {
+    "id": "sql-complex-joins",
+    "title": "Complex Multiple JOINs",
+    "difficulty": "medium",
+    "description": "Write a SQL query joining users, orders, and products tables.",
+    "test_cases": [
+      {
+        "input": "SELECT u.name, p.name, o.quantity, o.total FROM users u JOIN orders o ON u.id = o.user_id JOIN products p ON o.product_id = p.id;",
+        "expected_output": "Order details with user and product info"
+      }
+    ],
+    "hints": [
+      "Chain multiple JOIN clauses",
+      "Each JOIN needs an ON condition"
+    ],
+    "points": 30
+  },
+  {
+    "id": "sql-optimization",
+    "title": "Query Optimization",
+    "difficulty": "medium",
+    "description": "Write an optimized SQL query to find top 10 customers by total order value.",
+    "test_cases": [
+      {
+        "input": "SELECT u.name, SUM(o.total) as total_spent FROM users u JOIN orders o ON u.id = o.user_id GROUP BY u.id, u.name ORDER BY total_spent DESC LIMIT 10;",
+        "expected_output": "Top 10 customers by spending"
+      }
+    ],
+    "hints": [
+      "Use appropriate indexes on join columns",
+      "GROUP BY before ORDER BY when possible"
+    ],
+    "points": 35
+  },
+  {
+    "id": "sql-json-handling",
+    "title": "JSON Data Handling",
+    "difficulty": "medium",
+    "description": "Write a SQL query to extract data from JSON columns.",
+    "test_cases": [
+      {
+        "input": "SELECT name, JSON_EXTRACT(metadata, '$.age') as age FROM users WHERE JSON_EXTRACT(metadata, '$.active') = true;",
+        "expected_output": "Extracted JSON data"
+      }
+    ],
+    "hints": [
+      "Use JSON_EXTRACT() to access JSON properties",
+      "JSON path starts with $."
+    ],
+    "points": 30
+  },
+  {
+    "id": "sql-advanced-aggregations",
+    "title": "Advanced Aggregations",
+    "difficulty": "hard",
+    "description": "Write a SQL query with multiple aggregate functions and HAVING clause.",
+    "test_cases": [
+      {
+        "input": "SELECT department, COUNT(*) as emp_count, AVG(salary) as avg_salary, MAX(salary) as max_salary FROM users GROUP BY department HAVING COUNT(*) > 5 ORDER BY avg_salary DESC;",
+        "expected_output": "Department statistics with filtering"
+      }
+    ],
+    "hints": [
+      "Use HAVING to filter aggregated results",
+      "Multiple aggregates in same query"
+    ],
+    "points": 40
+  },
+  {
+    "id": "sql-recursive-hierarchy",
+    "title": "Recursive Hierarchy",
+    "difficulty": "hard",
+    "description": "Write a SQL query to traverse an employee hierarchy using recursive CTE.",
+    "test_cases": [
+      {
+        "input": "WITH RECURSIVE hierarchy AS (SELECT id, name, manager_id, 0 as level FROM users WHERE manager_id IS NULL UNION ALL SELECT u.id, u.name, u.manager_id, h.level + 1 FROM users u JOIN hierarchy h ON u.manager_id = h.id) SELECT * FROM hierarchy ORDER BY level, name;",
+        "expected_output": "Employee hierarchy with levels"
+      }
+    ],
+    "hints": [
+      "Track hierarchy level in recursive CTE",
+      "Join recursive member with anchor member"
+    ],
+    "points": 50
+  },
+  {
+    "id": "sql-complex-analytics",
+    "title": "Complex Analytics Query",
+    "difficulty": "hard",
+    "description": "Write a SQL query for cohort analysis with multiple window functions.",
+    "test_cases": [
+      {
+        "input": "SELECT user_id, signup_month, revenue_month, revenue, FIRST_VALUE(revenue) OVER (PARTITION BY user_id ORDER BY revenue_month) as first_month_revenue, revenue - LAG(revenue) OVER (PARTITION BY user_id ORDER BY revenue_month) as growth FROM monthly_revenue;",
+        "expected_output": "Cohort analysis with growth metrics"
+      }
+    ],
+    "hints": [
+      "Combine multiple window functions",
+      "Use LAG() for period-over-period comparisons"
+    ],
+    "points": 50
+  },
+  {
+    "id": "sql-performance-tuning",
+    "title": "Performance Tuning",
+    "difficulty": "hard",
+    "description": "Optimize a complex query with proper indexing strategy.",
+    "test_cases": [
+      {
+        "input": "SELECT /*+ INDEX(u idx_users_dept_salary) */ u.name, d.name, u.salary FROM users u JOIN departments d ON u.department_id = d.id WHERE u.salary > 50000 AND d.location = 'NYC' ORDER BY u.salary DESC;",
+        "expected_output": "Optimized query results"
+      }
+    ],
+    "hints": [
+      "Use query hints for index selection",
+      "Consider covering indexes for JOIN queries"
+    ],
+    "points": 45
+  },
+  {
+    "id": "sql-data-warehousing",
+    "title": "Data Warehousing Query",
+    "difficulty": "hard",
+    "description": "Write a SQL query for star schema analysis with fact and dimension tables.",
+    "test_cases": [
+      {
+        "input": "SELECT p.product_name, c.category_name, t.year, t.quarter, SUM(f.sales_amount) as total_sales, AVG(f.sales_amount) as avg_sale FROM fact_sales f JOIN dim_product p ON f.product_id = p.id JOIN dim_category c ON p.category_id = c.id JOIN dim_time t ON f.time_id = t.id WHERE t.year = 2023 GROUP BY p.product_name, c.category_name, t.year, t.quarter;",
+        "expected_output": "Star schema analytics"
+      }
+    ],
+    "hints": [
+      "Join fact table with multiple dimensions",
+      "Aggregate measures from fact table"
+    ],
+    "points": 50
+  },
+  {
+    "id": "sql-etl-patterns",
+    "title": "ETL Patterns",
+    "difficulty": "hard",
+    "description": "Write a SQL query implementing SCD (Slowly Changing Dimensions) Type 2.",
+    "test_cases": [
+      {
+        "input": "INSERT INTO dim_customer_history SELECT id, name, address, email, CURRENT_DATE as start_date, NULL as end_date, 1 as is_current FROM staging_customers WHERE id NOT IN (SELECT id FROM dim_customer_history WHERE is_current = 1); UPDATE dim_customer_history SET end_date = CURRENT_DATE - INTERVAL '1 day', is_current = 0 WHERE id IN (SELECT id FROM staging_customers) AND is_current = 1;",
+        "expected_output": "SCD Type 2 implementation"
+      }
+    ],
+    "hints": [
+      "Track historical changes with start/end dates",
+      "Use staging tables for new data"
+    ],
+    "points": 55
+  },
+  {
+    "id": "sql-graph-queries",
+    "title": "Graph-like Queries",
+    "difficulty": "hard",
+    "description": "Write a SQL query to find shortest path in a graph using recursive CTE.",
+    "test_cases": [
+      {
+        "input": "WITH RECURSIVE path AS (SELECT start_node, end_node, 1 as depth, ARRAY[start_node, end_node] as path_array FROM edges WHERE start_node = 'A' UNION ALL SELECT p.start_node, e.end_node, p.depth + 1, p.path_array || e.end_node FROM path p JOIN edges e ON p.end_node = e.start_node WHERE e.end_node != ALL(p.path_array)) SELECT * FROM path WHERE end_node = 'Z' ORDER BY depth LIMIT 1;",
+        "expected_output": "Shortest path from A to Z"
+      }
+    ],
+    "hints": [
+      "Use arrays to track visited nodes",
+      "Stop recursion when target reached"
+    ],
+    "points": 60
+  },
+  {
+    "id": "sql-advanced-windowing",
+    "title": "Advanced Window Functions",
+    "difficulty": "hard",
+    "description": "Write a SQL query with complex window function combinations.",
+    "test_cases": [
+      {
+        "input": "SELECT name, department, salary, ROW_NUMBER() OVER (ORDER BY salary DESC) as overall_rank, RANK() OVER (PARTITION BY department ORDER BY salary DESC) as dept_rank, PERCENT_RANK() OVER (PARTITION BY department ORDER BY salary DESC) as dept_percentile, CUME_DIST() OVER (PARTITION BY department ORDER BY salary DESC) as dept_cumulative FROM users;",
+        "expected_output": "Multiple ranking metrics"
+      }
+    ],
+    "hints": [
+      "Combine different ranking functions",
+      "Use PARTITION BY for departmental analysis"
+    ],
+    "points": 45
+  },
+  {
+    "id": "sql-temporal-queries",
+    "title": "Temporal Queries",
+    "difficulty": "hard",
+    "description": "Write a SQL query for temporal data analysis with time ranges.",
+    "test_cases": [
+      {
+        "input": "SELECT u.name, COUNT(o.id) as orders_in_period FROM users u JOIN orders o ON u.id = o.user_id WHERE o.order_date BETWEEN '2023-01-01' AND '2023-12-31' AND o.order_date >= u.signup_date GROUP BY u.id, u.name HAVING COUNT(o.id) > 0;",
+        "expected_output": "Temporal analysis of user orders"
+      }
+    ],
+    "hints": [
+      "Use BETWEEN for date ranges",
+      "Join with temporal constraints"
+    ],
+    "points": 50
+  }
+]

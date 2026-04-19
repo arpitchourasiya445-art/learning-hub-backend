@@ -1,0 +1,408 @@
+[
+  {
+    "id": "quiz-sql",
+    "courseId": "sql-fundamentals",
+    "title": "SQL Fundamentals Quiz",
+    "icon": "🗄️",
+    "color": "#6C5CE7",
+    "questions": [
+      {
+        "q": "Which SQL clause is used to filter rows?",
+        "options": [
+          "SELECT",
+          "WHERE",
+          "GROUP BY",
+          "ORDER BY"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What does the SELECT statement do?",
+        "options": [
+          "Deletes data",
+          "Updates data",
+          "Retrieves data",
+          "Creates tables"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Which symbol is used for single-line comments in SQL?",
+        "options": [
+          "//",
+          "--",
+          "/*",
+          "#"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What does the DISTINCT keyword do?",
+        "options": [
+          "Sorts results",
+          "Removes duplicate rows",
+          "Adds new columns",
+          "Filters NULL values"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which operator is used for pattern matching?",
+        "options": [
+          "=",
+          "LIKE",
+          "IN",
+          "BETWEEN"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What does LEFT JOIN return?",
+        "options": [
+          "Only matching rows from both tables",
+          "All rows from the right table",
+          "All rows from the left table and matching rows from the right",
+          "All rows from both tables"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Which JOIN returns only matching records from both tables?",
+        "options": [
+          "LEFT JOIN",
+          "RIGHT JOIN",
+          "INNER JOIN",
+          "FULL JOIN"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "What happens when there is no matching record in a LEFT JOIN?",
+        "options": [
+          "The row is removed",
+          "The row appears with NULL values",
+          "The query fails",
+          "The row duplicates"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which JOIN returns all rows from both tables even if there is no match?",
+        "options": [
+          "INNER JOIN",
+          "LEFT JOIN",
+          "RIGHT JOIN",
+          "FULL JOIN"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What is a SELF JOIN?",
+        "options": [
+          "Joining two databases",
+          "Joining a table with itself",
+          "Joining three tables",
+          "Joining unrelated tables"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What is a Subquery in SQL?",
+        "options": [
+          "A query that updates data",
+          "A query inside another SQL query",
+          "A query that deletes tables",
+          "A query used only for joins"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Where can subqueries be used in SQL?",
+        "options": [
+          "SELECT clause",
+          "WHERE clause",
+          "FROM clause",
+          "All of the above"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What does the EXISTS operator do?",
+        "options": [
+          "Checks if a table exists",
+          "Checks if a column exists",
+          "Checks if a subquery returns any rows",
+          "Creates a new table"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Which of these is a valid subquery placement?",
+        "options": [
+          "SELECT (subquery)",
+          "FROM (subquery)",
+          "WHERE column IN (subquery)",
+          "All of the above"
+        ],
+        "correct": 3
+      },
+      {
+        "q": "What is a correlated subquery?",
+        "options": [
+          "A subquery that references the outer query",
+          "A subquery with JOINs",
+          "A subquery with aggregates",
+          "A subquery with CTEs"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What does CTE stand for?",
+        "options": [
+          "Common Table Expression",
+          "Complex Table Entity",
+          "Conditional Table Expression",
+          "Calculated Table Element"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "Which is the correct syntax for a CTE?",
+        "options": [
+          "WITH cte_name AS (SELECT ...)",
+          "CREATE CTE cte_name AS (SELECT ...)",
+          "DECLARE cte_name AS (SELECT ...)",
+          "SET cte_name = (SELECT ...)"
+        ],
+        "correct": 0
+      },
+      {
+        "q": "What is the main advantage of using CTEs?",
+        "options": [
+          "Faster execution",
+          "Better readability and reusability",
+          "Smaller memory usage",
+          "Automatic indexing"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What does GROUP BY do?",
+        "options": [
+          "Sorts the results",
+          "Groups rows with same values",
+          "Filters NULL values",
+          "Creates new columns"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which aggregate function returns the highest value?",
+        "options": [
+          "MIN()",
+          "MAX()",
+          "AVG()",
+          "COUNT()"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What is the purpose of the ORDER BY clause?",
+        "options": [
+          "Filter rows",
+          "Group rows",
+          "Sort results",
+          "Join tables"
+        ],
+        "correct": 2
+      },
+      {
+        "q": "Which operator checks if a value is within a range?",
+        "options": [
+          "IN",
+          "LIKE",
+          "BETWEEN",
+          "EXISTS"
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  {
+    "id": "quiz-python",
+    "courseId": "python-for-de",
+    "title": "Python for DE Quiz",
+    "icon": "🐍",
+    "color": "#00B894",
+    "questions": [
+      {
+        "q": "Which Python library is most used for data manipulation?",
+        "options": [
+          "NumPy",
+          "Pandas",
+          "Matplotlib",
+          "Scikit-learn"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What does a list comprehension produce?",
+        "options": [
+          "A dictionary",
+          "A new list",
+          "A tuple",
+          "A generator"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which statement is best for file handling in Python?",
+        "options": [
+          "try/except",
+          "with statement",
+          "if/else",
+          "for loop"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "How do you remove duplicate rows in Pandas?",
+        "options": [
+          "df.unique()",
+          "df.drop_duplicates()",
+          "df.remove_dupes()",
+          "df.distinct()"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What does df.groupby(\"col\").agg() do?",
+        "options": [
+          "Sorts data by column",
+          "Filters data by column",
+          "Groups and aggregates data",
+          "Joins two DataFrames"
+        ],
+        "correct": 2
+      }
+    ]
+  },
+  {
+    "id": "quiz-etl",
+    "courseId": "etl-pipelines",
+    "title": "ETL Pipeline Quiz",
+    "icon": "⚙️",
+    "color": "#E17055",
+    "questions": [
+      {
+        "q": "In ETL, what does the \"T\" stand for?",
+        "options": [
+          "Transfer",
+          "Transform",
+          "Translate",
+          "Truncate"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which pattern loads raw data first and transforms later?",
+        "options": [
+          "ETL",
+          "ELT",
+          "OLTP",
+          "CDC"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What is an advantage of ELT over ETL?",
+        "options": [
+          "Smaller storage needs",
+          "Leverages cloud warehouse compute power",
+          "Simpler to implement",
+          "No transformation needed"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which tool is commonly associated with ELT transformations?",
+        "options": [
+          "Informatica",
+          "dbt",
+          "Talend",
+          "SSIS"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What is method chaining in Python?",
+        "options": [
+          "Importing multiple modules",
+          "Calling methods sequentially by returning self",
+          "Using multiple classes",
+          "Linking databases together"
+        ],
+        "correct": 1
+      }
+    ]
+  },
+  {
+    "id": "quiz-warehouse",
+    "courseId": "data-warehousing",
+    "title": "Data Warehousing Quiz",
+    "icon": "🏢",
+    "color": "#0984E3",
+    "questions": [
+      {
+        "q": "What is the central table in a star schema?",
+        "options": [
+          "Dimension table",
+          "Fact table",
+          "Lookup table",
+          "Bridge table"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What type of data does a fact table store?",
+        "options": [
+          "Descriptive attributes",
+          "Measures and metrics",
+          "Configuration data",
+          "User profiles"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which schema type has dimension tables linking to sub-dimensions?",
+        "options": [
+          "Star",
+          "Snowflake",
+          "Galaxy",
+          "Flat"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "What should fact tables primarily contain?",
+        "options": [
+          "Many descriptive columns",
+          "Foreign keys and measures",
+          "Text fields",
+          "All raw data"
+        ],
+        "correct": 1
+      },
+      {
+        "q": "Which is a modern cloud data warehouse?",
+        "options": [
+          "MySQL",
+          "MongoDB",
+          "Snowflake",
+          "Redis"
+        ],
+        "correct": 2
+      }
+    ]
+  }
+]
